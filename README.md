@@ -7,6 +7,7 @@ Isolated fixtures for [dev-pr-review-bot](https://github.com/DevBuildStudio/dev-
 2. In repository Settings > Secrets and variables > Actions, add the App's downloaded private key as the repository secret `APP_PRIVATE_KEY`. Do not commit the key or share it in chat.
 3. The repository Actions variable `APP_ID` identifies the App.
 4. Leave the App webhook inactive for this workflow-only pilot.
+5. Grant the App Contents: Read, Pull requests: Read and write, and Issues: Write. Approve any permission updates on the installed App before running reviews.
 
 The workflow runs a pinned revision of the bot on GitHub Actions. It does not check out or execute PR code. No LLM key or webhook server is needed.
 
