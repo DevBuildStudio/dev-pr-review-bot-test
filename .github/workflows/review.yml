@@ -10,6 +10,7 @@ on:
         type: number
 permissions:
   contents: read
+  copilot-requests: write
 concurrency:
   group: bot-review-${{ github.event.pull_request.number || inputs.pull_request }}
   cancel-in-progress: false
@@ -18,7 +19,7 @@ jobs:
     if: (github.event_name == 'pull_request_target' && !github.event.pull_request.draft) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
-      - uses: DevBuildStudio/dev-pr-review-bot@93d4e902ffaf0a7be4046248cb7fd5dc7e6fae20
+      - uses: DevBuildStudio/dev-pr-review-bot@35ac3035e33eecdcdf658f5cc9c461f21658b9b2
         with:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
