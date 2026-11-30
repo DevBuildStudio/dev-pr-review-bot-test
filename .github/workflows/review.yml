@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Hybrid review candidate: DevBuildStudio/dev-pr-review-bot#3.
-      - uses: DevBuildStudio/dev-pr-review-bot@2ded8605755d655c62dcd82a95ad7c9ea96ba65c
+      - uses: DevBuildStudio/dev-pr-review-bot@56cc481a1ec6bcb52ac88ad804cc4724c488bc91
         with:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
