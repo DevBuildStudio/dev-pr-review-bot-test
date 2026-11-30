@@ -1,0 +1,25 @@
+name: Bot PR Review
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: PR number to review
+        required: true
+        type: number
+permissions:
+  contents: read
+concurrency:
+  group: bot-review-${{ github.event.pull_request.number || inputs.pull_request }}
+  cancel-in-progress: false
+jobs:
+  review:
+    if: (github.event_name == 'pull_request_target' && !github.event.pull_request.draft) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: DevBuildStudio/dev-pr-review-bot@93d4e902ffaf0a7be4046248cb7fd5dc7e6fae20
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          pull-request: ${{ inputs.pull_request }}
