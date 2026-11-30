@@ -19,9 +19,10 @@ jobs:
     if: (github.event_name == 'pull_request_target' && !github.event.pull_request.draft) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
-      # Temporary repair candidate: DevBuildStudio/dev-pr-review-bot#2.
-      - uses: DevBuildStudio/dev-pr-review-bot@8fc6159bdd9848ce36225255d66368e80df38d06
+      # Hybrid review candidate: DevBuildStudio/dev-pr-review-bot#3.
+      - uses: DevBuildStudio/dev-pr-review-bot@2ded8605755d655c62dcd82a95ad7c9ea96ba65c
         with:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           pull-request: ${{ inputs.pull_request }}
+          review-plugins: '[{"repository":"DevBuildStudio/dev-pr-review-bot-test","ref":"d417b363d3fcb09de60db241c4344fb48f897b53","root":".review-plugin","stage":"accessibility"}]'
