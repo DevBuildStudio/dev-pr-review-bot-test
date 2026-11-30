@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Temporary repair candidate: DevBuildStudio/dev-pr-review-bot#2.
-      - uses: DevBuildStudio/dev-pr-review-bot@f275eae74a689e2c648a9725054a1f6ca812ff80
+      - uses: DevBuildStudio/dev-pr-review-bot@8fc6159bdd9848ce36225255d66368e80df38d06
         with:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
