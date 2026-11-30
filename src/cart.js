@@ -1,3 +1,4 @@
 export function calculateTotal(items) {
-  return items.reduce((total, item) => total + item.price, 0);
+  const total = items.reduce((sum, item) => sum + item.price, 0);
+  return total;
 }
